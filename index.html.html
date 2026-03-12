@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dar Nour — Brand Book v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Cormorant:ital,wght@0,300;0,400;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cp:#C8A97A;--cs:#A0683A;--cv:#6B7B6A;--cb:#3B5B7A;
+  --bg:#F7F3EE;--bgw:#F0E8DC;--tx:#2A1F14;--txd:#7A6652;--dk:#1C1208;
+  --cpd:rgba(200,169,122,.12);--csd:rgba(160,104,58,.10);
+  --br:rgba(160,104,58,.18);--brl:rgba(160,104,58,.09);
+  --fd:'Cormorant Garamond','Georgia',serif;
+  --fs:'Cormorant','Georgia',serif;
+  --fn:'Jost','Helvetica Neue',sans-serif;
+  --fm:'DM Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--fd);background:var(--bg);color:var(--tx);overflow-x:hidden;font-weight:300}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:.4}
+
+/* REVEAL */
+.r{opacity:0;transform:translateY(22px);transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1)}
+.r.v{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+.d4{transition-delay:.32s}.d5{transition-delay:.40s}.d6{transition-delay:.48s}
+
+/* PROGRESS */
+#prog{position:fixed;top:0;left:0;height:1px;background:linear-gradient(90deg,var(--cs),var(--cp));width:0%;z-index:600;transition:width .15s}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:0 64px;height:58px;display:flex;align-items:center;justify-content:space-between;background:rgba(247,243,238,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--brl)}
+.nb{font-family:var(--fm);font-size:9px;letter-spacing:.38em;text-transform:uppercase;color:var(--cs);cursor:pointer}
+.nl{display:flex;gap:28px}
+.na{font-family:var(--fm);font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--txd);text-decoration:none;transition:color .2s}
+.na:hover{color:var(--cs)}
+
+/* COVER */
+.cover{min-height:100vh;background:var(--dk);display:flex;flex-direction:column;justify-content:flex-end;padding:80px;position:relative;overflow:hidden}
+.cbg{position:absolute;inset:0;background:radial-gradient(ellipse 90% 60% at 65% 35%,rgba(160,104,58,.14),transparent 65%),radial-gradient(ellipse 50% 80% at 15% 85%,rgba(59,91,122,.1),transparent 60%),linear-gradient(155deg,#120C06 0%,#1C1208 50%,#15100A 100%)}
+.corn{position:absolute;top:72px;right:80px;width:150px;height:150px;opacity:.1}
+.ct{position:relative;font-family:var(--fm);font-size:8px;letter-spacing:.42em;text-transform:uppercase;color:var(--cp);margin-bottom:44px;opacity:.75}
+.ch1{position:relative;font-family:var(--fs);font-size:clamp(80px,13vw,160px);font-weight:300;color:rgba(232,220,200,.92);line-height:.86;letter-spacing:-.025em;margin-bottom:14px}
+.ch1 em{font-style:italic;color:var(--cp)}
+.cs2{position:relative;font-family:var(--fn);font-size:10px;letter-spacing:.38em;text-transform:uppercase;color:#6A5A4A;font-weight:200;margin-bottom:64px}
+.cmeta{position:relative;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(160,104,58,.18);padding-top:28px;gap:24px}
+.cml{font-family:var(--fm);font-size:7px;letter-spacing:.35em;text-transform:uppercase;color:#5A4A3A;margin-bottom:7px}
+.cmv{font-family:var(--fd);font-size:13px;color:rgba(232,220,200,.8);font-weight:300;line-height:1.4}
+
+/* CHAPTER */
+.chap{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
+.chl{background:var(--dk);padding:120px 80px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.chl::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 0 50%,rgba(160,104,58,.07),transparent);pointer-events:none}
+.chr{background:var(--bg);padding:120px 80px;display:flex;flex-direction:column;justify-content:center;border-left:1px solid var(--br)}
+.chn{font-family:var(--fm);font-size:8px;letter-spacing:.42em;text-transform:uppercase;color:var(--cs);margin-bottom:36px}
+.cht{font-family:var(--fs);font-size:clamp(52px,7vw,90px);font-weight:300;color:rgba(232,220,200,.9);line-height:.9;letter-spacing:-.02em;margin-bottom:28px}
+.cht em{font-style:italic;color:var(--cp)}
+.chd{font-family:var(--fd);font-size:15px;line-height:1.85;color:#6A5A4A;font-weight:300;max-width:320px}
+
+/* SECTION */
+section{padding:112px 80px;border-bottom:1px solid var(--brl);position:relative}
+.sh{display:flex;align-items:baseline;gap:20px;margin-bottom:64px;padding-bottom:22px;border-bottom:1px solid var(--brl)}
+.sn{font-family:var(--fm);font-size:8px;letter-spacing:.4em;text-transform:uppercase;color:var(--cs);min-width:28px}
+.st{font-family:var(--fs);font-size:clamp(30px,3.8vw,48px);font-weight:300;letter-spacing:-.02em;line-height:1}
+.st em{font-style:italic;color:var(--cs)}
+.stag{margin-left:auto;font-family:var(--fm);font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:var(--txd)}
+
+/* PROSE */
+.p{font-family:var(--fd);font-size:16px;line-height:1.92;color:var(--txd);font-weight:300}
+.p strong{font-weight:500;color:var(--tx)}
+.pl{font-family:var(--fs);font-size:clamp(22px,2.4vw,30px);line-height:1.55;color:var(--tx);font-weight:300;font-style:italic;letter-spacing:-.01em;max-width:680px}
+
+/* LAYOUT */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:72px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px}
+
+/* PULLQUOTE */
+.pq{padding:48px 64px;border-left:1px solid var(--cs);margin:56px 0;position:relative}
+.pq::before{content:'"';font-family:var(--fs);font-size:110px;color:var(--cp);opacity:.13;position:absolute;top:-16px;left:44px;line-height:1;font-style:italic}
+.pq p{font-family:var(--fs);font-size:clamp(18px,1.9vw,24px);line-height:1.65;font-style:italic;color:var(--tx);font-weight:300}
+.pq cite{display:block;margin-top:18px;font-family:var(--fm);font-size:8px;letter-spacing:.28em;text-transform:uppercase;color:var(--txd);font-style:normal}
+
+/* VALUES */
+.vals{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--br);border:1px solid var(--br);margin-top:48px}
+.val{background:var(--bg);padding:36px 28px;position:relative;overflow:hidden;transition:background .3s}
+.val:hover{background:var(--bgw)}
+.val::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--cs);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.val:hover::after{transform:scaleX(1)}
+.vn{font-family:var(--fm);font-size:7px;letter-spacing:.32em;color:var(--cs);margin-bottom:18px}
+.vname{font-family:var(--fs);font-size:20px;font-style:italic;color:var(--tx);margin-bottom:10px;line-height:1.1}
+.vd{font-family:var(--fd);font-size:12px;line-height:1.75;color:var(--txd)}
+
+/* PERSONAS */
+.personas{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--br);border:1px solid var(--br);margin-top:48px}
+.pers{background:var(--bg);padding:48px}
+.ptag{font-family:var(--fm);font-size:7px;letter-spacing:.35em;text-transform:uppercase;color:var(--cs);margin-bottom:20px}
+.pname{font-family:var(--fs);font-size:30px;font-style:italic;font-weight:300;color:var(--tx);margin-bottom:6px}
+.pprof{font-family:var(--fm);font-size:9px;letter-spacing:.18em;color:var(--txd);margin-bottom:24px}
+.pdesc{font-family:var(--fd);font-size:14px;line-height:1.88;color:var(--txd)}
+
+/* AXES */
+.axes{display:flex;flex-direction:column;margin-top:48px}
+.axis{display:grid;grid-template-columns:180px 1fr 180px;align-items:center;gap:32px;padding:24px 0;border-bottom:1px solid var(--brl)}
+.axl{font-family:var(--fm);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--txd);text-align:right}
+.axr{font-family:var(--fm);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--cs)}
+.axt{position:relative;height:1px;background:var(--br)}
+.axt::before{content:'';position:absolute;left:0;top:0;height:100%;width:var(--p);background:linear-gradient(90deg,var(--br),var(--cs))}
+.axd{position:absolute;width:10px;height:10px;background:var(--cs);border-radius:50%;top:50%;transform:translate(-50%,-50%);left:var(--p)}
+
+/* BRANDS */
+.bg3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--br);border:1px solid var(--br);margin-top:48px}
+.bc{background:var(--bg);padding:44px 36px;transition:background .3s}
+.bc:hover{background:var(--bgw)}
+.bcn{font-family:var(--fs);font-size:28px;font-style:italic;font-weight:300;color:var(--tx);margin-bottom:14px}
+.bcl{font-family:var(--fd);font-size:13px;line-height:1.85;color:var(--txd)}
+
+/* WORDS */
+.words{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-top:48px}
+.wlbl{font-family:var(--fm);font-size:8px;letter-spacing:.38em;text-transform:uppercase;margin-bottom:28px}
+.wlbl.pos{color:var(--cv)}.wlbl.neg{color:#8B4A3A}
+.wi{font-family:var(--fs);font-size:clamp(34px,4.2vw,56px);font-weight:300;padding:18px 0;border-bottom:1px solid var(--brl);line-height:1.1;letter-spacing:-.02em;position:relative}
+.wi.pos{color:var(--cv)}
+.wi.pos::after{content:'→';position:absolute;right:0;top:50%;transform:translate(16px,-50%);font-family:var(--fn);font-size:14px;transition:transform .3s}
+.wi.pos:hover::after{transform:translate(0,-50%)}
+.wi.neg{color:var(--txd);text-decoration:line-through;text-decoration-color:rgba(139,74,58,.35)}
+
+/* VOICE */
+.vg{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:48px}
+.vex{padding:36px 40px;border:1px solid var(--br)}
+.vxl{font-family:var(--fm);font-size:8px;letter-spacing:.28em;text-transform:uppercase;margin-bottom:18px}
+.vex.ok .vxl{color:var(--cv)}.vex.no .vxl{color:#8B4A3A;opacity:.7}
+.vex.ok{border-color:rgba(107,123,106,.3)}.vex.no{border-color:rgba(139,74,58,.15);opacity:.65}
+.vex p{font-family:var(--fd);font-size:15px;line-height:1.85;font-style:italic}
+.vex.no p{text-decoration:line-through;text-decoration-color:rgba(139,74,58,.3)}
+
+/* PALETTE */
+.pswatches{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--br);border:1px solid var(--br);margin-top:48px}
+.sw .swc{aspect-ratio:1/1}
+.sw .swi{padding:14px 14px 18px;background:var(--bg);border-top:1px solid var(--brl)}
+.sw .swn{font-family:var(--fs);font-size:12px;font-style:italic;color:var(--tx);margin-bottom:4px}
+.sw .swh{font-family:var(--fm);font-size:8px;letter-spacing:.12em;color:var(--txd)}
+.sw .swr{font-family:var(--fm);font-size:7px;letter-spacing:.22em;text-transform:uppercase;color:var(--cs);margin-top:5px}
+
+/* PROPORTION */
+.prl{font-family:var(--fm);font-size:8px;letter-spacing:.32em;text-transform:uppercase;color:var(--cs);margin-bottom:20px}
+.prbar{display:flex;height:48px;border:1px solid var(--br);overflow:hidden;margin-bottom:12px}
+.prseg{display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:9px;letter-spacing:.15em}
+.prleg{display:flex;gap:32px;flex-wrap:wrap}
+.prli{display:flex;align-items:center;gap:10px}
+.prld{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.prlt{font-family:var(--fm);font-size:8px;letter-spacing:.15em;color:var(--txd)}
+
+/* COMBOS */
+.combos{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}
+.combo{border:1px solid var(--br);overflow:hidden}
+.combop{height:80px;display:flex;align-items:center;justify-content:center}
+.combop span{font-family:var(--fs);font-size:18px;font-style:italic}
+.combom{padding:14px 16px;background:var(--bg);border-top:1px solid var(--brl)}
+.combn{font-family:var(--fm);font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--txd);margin-bottom:4px}
+.combos2{font-family:var(--fm);font-size:8px;letter-spacing:.18em}
+.combos2.ok{color:var(--cv)}.combos2.no{color:#8B4A3A}
+
+/* LOGO */
+.lgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--br);border:1px solid var(--br);margin-top:48px}
+.lv{padding:56px 48px;display:flex;flex-direction:column}
+.lvl{font-family:var(--fm);font-size:8px;letter-spacing:.3em;text-transform:uppercase;color:var(--txd);margin-bottom:36px}
+.lvl.li{color:rgba(200,169,122,.6)}
+.ldisp{flex:1;display:flex;align-items:center;justify-content:center;margin-bottom:32px}
+.lvd{font-family:var(--fd);font-size:12px;line-height:1.75;color:var(--txd)}
+.lv.dk{background:var(--dk)}
+.lv.dk .lvd{color:#5A4A3A}
+
+/* Logo protection */
+.lpdemo{display:flex;align-items:center;justify-content:center;padding:60px;background:var(--bgw);border:1px dashed rgba(160,104,58,.3);position:relative;margin:24px 0}
+.lpdemo::before{content:'— zone de protection —';position:absolute;top:10px;left:50%;transform:translateX(-50%);font-family:var(--fm);font-size:7px;letter-spacing:.25em;text-transform:uppercase;color:rgba(160,104,58,.4);white-space:nowrap}
+.lpinner{padding:24px;border:1px dashed rgba(160,104,58,.25)}
+.lrules{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:40px}
+.lrb{padding:28px 32px;border:1px solid var(--br)}
+.lrh{font-family:var(--fm);font-size:8px;letter-spacing:.3em;text-transform:uppercase;margin-bottom:16px}
+.lrh.ok{color:var(--cv)}.lrh.no{color:#8B4A3A}
+.lrl{font-family:var(--fd);font-size:13px;line-height:1.9;color:var(--txd)}
+
+/* TYPO */
+.tb{padding:56px 0;border-bottom:1px solid var(--brl)}
+.ts{font-family:var(--fs);font-size:clamp(56px,8.5vw,108px);font-weight:300;color:var(--tx);line-height:.88;letter-spacing:-.025em;margin-bottom:20px}
+.ts em{font-style:italic;color:var(--cs)}
+.tmeta{display:flex;gap:36px;align-items:baseline;flex-wrap:wrap}
+.tn{font-family:var(--fn);font-size:10px;letter-spacing:.25em;text-transform:uppercase;font-weight:300;color:var(--tx)}
+.td{font-family:var(--fm);font-size:9px;color:var(--txd);letter-spacing:.1em}
+.tr{font-family:var(--fm);font-size:8px;letter-spacing:.28em;text-transform:uppercase;color:var(--cs);margin-left:auto}
+
+/* ICONS */
+.igrid{display:grid;grid-template-columns:repeat(8,1fr);gap:1px;background:var(--br);border:1px solid var(--br);margin-top:48px}
+.ic{background:var(--bg);padding:32px 20px;display:flex;flex-direction:column;align-items:center;gap:14px;transition:background .25s;cursor:default}
+.ic:hover{background:var(--bgw)}
+.ic svg{width:28px;height:28px;stroke:var(--cs);stroke-width:1.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.icl{font-family:var(--fm);font-size:7px;letter-spacing:.22em;text-transform:uppercase;color:var(--txd);text-align:center;line-height:1.5}
+
+/* MOODBOARD */
+.mb{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,200px);gap:8px;margin-top:48px}
+.mc{position:relative;overflow:hidden;cursor:default}
+.mc:hover .mo{opacity:1}
+.mbg{width:100%;height:100%}
+.mo{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;background:linear-gradient(transparent 30%,rgba(28,18,8,.75));opacity:0;transition:opacity .35s}
+.mbt{font-family:var(--fs);font-size:15px;font-style:italic;color:rgba(232,220,200,.95);line-height:1.2;margin-bottom:5px}
+.mbk{font-family:var(--fm);font-size:7px;letter-spacing:.22em;text-transform:uppercase;color:rgba(200,169,122,.8)}
+
+/* PHOTO RULES */
+.phr{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:48px}
+.phb{padding:32px 36px;border:1px solid var(--br)}
+.phh{font-family:var(--fm);font-size:8px;letter-spacing:.3em;text-transform:uppercase;margin-bottom:18px}
+.phh.ok{color:var(--cv)}.phh.no{color:#8B4A3A}
+.phl{font-family:var(--fd);font-size:13px;line-height:1.95;color:var(--txd)}
+
+/* INFO TABLE */
+.it{width:100%;border-collapse:collapse;margin-top:32px}
+.it tr{border-bottom:1px solid var(--brl)}
+.it td{padding:18px 0;vertical-align:top}
+.it td:first-child{font-family:var(--fm);font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--txd);width:28%;padding-right:28px;padding-top:22px}
+.it td:last-child{font-family:var(--fd);font-size:14px;line-height:1.82;color:var(--txd)}
+.it td:last-child strong{color:var(--tx);font-weight:500}
+
+/* NOTE */
+.note{background:var(--bgw);border-left:2px solid var(--cs);padding:28px 36px;margin-top:40px}
+.note p{font-family:var(--fd);font-size:14px;line-height:1.85;color:var(--txd)}
+.note p strong{color:var(--tx);font-weight:500}
+
+/* ORNAMENT */
+.orn{display:flex;align-items:center;gap:20px;margin:56px 0}
+.ol{flex:1;height:1px;background:var(--br)}
+.od{width:7px;height:7px;border:1px solid var(--cs);transform:rotate(45deg);flex-shrink:0}
+
+/* DARK SECTION */
+.dks{background:var(--dk);margin:0;padding:112px 80px;border-bottom:none;position:relative;overflow:hidden}
+.dks::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 80% 50%,rgba(160,104,58,.08),transparent);pointer-events:none}
+.dks .st{color:rgba(232,220,200,.9)}.dks .st em{color:var(--cp)}
+.dks .sh{border-bottom-color:rgba(160,104,58,.18)}
+.dks .pl{color:rgba(220,205,185,.85)}.dks .p{color:#6A5A4A}
+
+/* BACK */
+.back{min-height:65vh;background:var(--dk);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 80px;position:relative;overflow:hidden}
+.back::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(160,104,58,.06),transparent)}
+.bkl{position:relative;font-family:var(--fs);font-size:clamp(72px,13vw,150px);font-weight:300;font-style:italic;color:rgba(232,220,200,.88);letter-spacing:-.025em;line-height:.88;margin-bottom:28px}
+.bkloc{position:relative;font-family:var(--fn);font-size:9px;letter-spacing:.45em;text-transform:uppercase;color:#4A3A2A;font-weight:200;margin-bottom:48px}
+.bkr{position:relative;width:48px;height:1px;background:var(--cs);margin:0 auto 36px}
+.bkt{position:relative;font-family:var(--fs);font-size:20px;font-style:italic;color:var(--cp);font-weight:300;margin-bottom:72px}
+.bkc{position:relative;font-family:var(--fm);font-size:7px;letter-spacing:.38em;text-transform:uppercase;color:#3A2A1A;opacity:.5}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  nav{padding:0 24px}.nl{display:none}
+  section,.dks{padding:80px 24px}
+  .cover,.chl,.chr{padding-left:24px;padding-right:24px}
+  .chap{grid-template-columns:1fr}
+  .chr{border-left:none;border-top:1px solid var(--br)}
+  .g2,.personas,.lrules,.phr{grid-template-columns:1fr;gap:32px}
+  .vals{grid-template-columns:repeat(2,1fr)}
+  .pswatches{grid-template-columns:repeat(3,1fr)}
+  .igrid{grid-template-columns:repeat(4,1fr)}
+  .mb{grid-template-rows:repeat(3,150px)}
+  .combos,.g3{grid-template-columns:1fr 1fr}
+  .lgrid{grid-template-columns:1fr}
+  .bg3{grid-template-columns:1fr}
+  .cover{padding:60px 24px}
+  .corn{width:80px;height:80px;top:20px;right:24px}
+  .cmeta{grid-template-columns:1fr 1fr}
+  .words{grid-template-columns:1fr;gap:40px}
+  .vg{grid-template-columns:1fr}
+  .back{padding:80px 24px}
+  .axis{grid-template-columns:1fr;gap:8px}
+  .axl,.axr{text-align:left}
+}
+</style>
+</head>
+<body>
+
+<div id="prog"></div>
+
+<nav>
+  <span class="nb">Dar Nour — Brand Book</span>
+  <div class="nl">
+    <a href="#fond" class="na">Fondations</a>
+    <a href="#perso" class="na">Personnalité</a>
+    <a href="#voix" class="na">Voix</a>
+    <a href="#pal" class="na">Palette</a>
+    <a href="#logo" class="na">Logo</a>
+    <a href="#photo" class="na">Photo</a>
+    <a href="#app" class="na">Applications</a>
+  </div>
+</nav>
+
+
+<!-- ════ COUVERTURE ════ -->
+<div class="cover">
+  <div class="cbg"></div>
+  <div class="corn">
+    <svg viewBox="0 0 200 200" fill="none"><polygon points="100,8 192,54 192,146 100,192 8,146 8,54" stroke="#C8A97A" stroke-width=".7"/><polygon points="100,28 172,65 172,135 100,172 28,135 28,65" stroke="#C8A97A" stroke-width=".5"/><polygon points="100,50 152,78 152,122 100,150 48,122 48,78" stroke="#A0683A" stroke-width=".5"/><line x1="100" y1="8" x2="100" y2="192" stroke="#C8A97A" stroke-width=".25"/><line x1="8" y1="54" x2="192" y2="146" stroke="#C8A97A" stroke-width=".25"/><line x1="8" y1="146" x2="192" y2="54" stroke="#C8A97A" stroke-width=".25"/><circle cx="100" cy="100" r="14" stroke="#C8A97A" stroke-width=".5"/><circle cx="100" cy="100" r="4" fill="#A0683A"/><circle cx="100" cy="8" r="2" fill="#C8A97A"/><circle cx="100" cy="192" r="2" fill="#C8A97A"/><circle cx="8" cy="54" r="2" fill="#C8A97A"/><circle cx="192" cy="54" r="2" fill="#C8A97A"/><circle cx="8" cy="146" r="2" fill="#C8A97A"/><circle cx="192" cy="146" r="2" fill="#C8A97A"/></svg>
+  </div>
+  <p class="ct r">Document de référence confidentiel — v1.0 · 2025</p>
+  <h1 class="ch1 r d1">Dar<br><em>Nour</em></h1>
+  <p class="cs2 r d2">Riad de caractère · Médina de Marrakech · Fondé en 2021</p>
+  <div class="cmeta r d3">
+    <div><div class="cml">Tagline</div><div class="cmv"><em>Où la médina murmure.</em></div></div>
+    <div><div class="cml">Secteur</div><div class="cmv">Hôtellerie de luxe — Riad patrimonial</div></div>
+    <div><div class="cml">Stade</div><div class="cmv">Marque mature · Refonte identitaire</div></div>
+    <div><div class="cml">Ambition</div><div class="cmv">Référence absolue des riads de caractère</div></div>
+  </div>
+</div>
+
+
+<!-- ════ PARTIE I — FONDATIONS ════ -->
+<div class="chap" id="fond">
+  <div class="chl">
+    <p class="chn r">Partie I</p>
+    <h2 class="cht r d1">Les<br><em>Fondations</em></h2>
+    <p class="chd r d2">Mission, vision, valeurs et positionnement — la structure invisible derrière chaque décision de marque.</p>
+  </div>
+  <div class="chr">
+    <div class="orn r"><div class="ol"></div><div class="od"></div><div class="ol"></div></div>
+    <table class="it">
+      <tr class="r d1"><td>Nom</td><td>Dar Nour — <em>Maison de la Lumière</em></td></tr>
+      <tr class="r d2"><td>Type</td><td>Riad patrimonial, 6 suites — chacune conçue par un artisan distinct</td></tr>
+      <tr class="r d3"><td>Localisation</td><td>Quartier de l'Mouassine, Médina de Marrakech</td></tr>
+      <tr class="r d4"><td>Contact</td><td>contact@beyt.ma</td></tr>
+    </table>
+  </div>
+</div>
+
+
+<!-- 01 — HISTOIRE -->
+<section>
+  <div class="sh"><span class="sn">01</span><h2 class="st"><em>Histoire</em> de fondation</h2><span class="stag">Origine</span></div>
+  <div class="g2">
+    <div class="r"><p class="pl">Un riad du 18e siècle en état d'abandon. Deux fondateurs. Deux ans de restauration sans compromis — sans trahir une seule moulure.</p></div>
+    <div class="r d2">
+      <p class="p">En 2019, <strong>Karim et Sofia Bensouda</strong> acquièrent une demeure du 18e siècle au cœur de l'Mouassine. Plutôt que de rénover, ils choisissent de <strong>restituer</strong> — avec la rigueur de qui sait que l'on ne reconstruit pas le passé, on le prolonge. Deux ans de travail artisanal plus tard, Dar Nour ouvre sans avoir sacrifié une seule heure d'âge.</p>
+      <br>
+      <p class="p" style="font-style:italic;color:var(--txd);">Dar Nour : la maison de la lumière. Pas la lumière spectaculaire — celle qui filtre à travers la moucharabieh, qui transforme un patio en chambre de silence.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- 02 — MISSION -->
+<section>
+  <div class="sh"><span class="sn">02</span><h2 class="st">Mission, <em>Vision</em> & Valeurs</h2><span class="stag">Raison d'être</span></div>
+  <div class="g2">
+    <div>
+      <p style="font-family:var(--fm);font-size:8px;letter-spacing:.32em;text-transform:uppercase;color:var(--cs);margin-bottom:18px;">Mission</p>
+      <p class="pl r">Offrir un refuge où l'hospitalité marocaine cesse d'être un décor — pour redevenir ce qu'elle a toujours été : un mode d'être.</p>
+    </div>
+    <div>
+      <p style="font-family:var(--fm);font-size:8px;letter-spacing:.32em;text-transform:uppercase;color:var(--cs);margin-bottom:18px;">Vision</p>
+      <p class="p r d2"><strong>Pas le plus grand. Le plus juste.</strong> Devenir la référence incontestée des riads de caractère au Maroc — une maison à la fois. Ouverture d'un second riad à Fès à horizon 2027.</p>
+      <br>
+      <p class="p r d3" style="font-style:italic;color:var(--txd);">« Nous ne cherchons pas l'échelle. Nous cherchons l'irremplaçable. »</p>
+    </div>
+  </div>
+  <div class="vals">
+    <div class="val r"><div class="vn">01</div><div class="vname">Authenticité</div><div class="vd">Rien n'est conçu pour plaire à une image — tout existe parce qu'il est vrai. L'authenticité n'est pas un positionnement, c'est une discipline quotidienne.</div></div>
+    <div class="val r d1"><div class="vn">02</div><div class="vname">Silence</div><div class="vd">Le silence est le premier luxe que Dar Nour offre. Il se cultive, se protège — le patio n'est pas un décor, c'est une chambre de décompression.</div></div>
+    <div class="val r d2"><div class="vn">03</div><div class="vname">Savoir-faire artisanal</div><div class="vd">Chaque suite porte la signature d'un seul artisan — zelligeur, tisserand, menuisier — en dialogue avec un designer contemporain. L'artisanat est structural, pas décoratif.</div></div>
+    <div class="val r d3"><div class="vn">04</div><div class="vname">Hospitalité sincère</div><div class="vd">Aucun séjour n'est identique. L'attention portée n'est pas un protocole — c'est une conviction profonde sur ce que signifie recevoir.</div></div>
+    <div class="val r d4"><div class="vn">05</div><div class="vname">Beauté du détail</div><div class="vd">La beauté se loge dans ce qu'on ne voit qu'après : la moulure, le grain du tadelakt, l'odeur du bois de cèdre. C'est dans ce registre que Dar Nour opère.</div></div>
+  </div>
+</section>
+
+
+<!-- 03 — AUDIENCE -->
+<section>
+  <div class="sh"><span class="sn">03</span><h2 class="st">Audience <em>& Personas</em></h2><span class="stag">À qui nous parlons</span></div>
+  <div class="personas">
+    <div class="pers r">
+      <p class="ptag">Persona principal</p>
+      <p class="pname">Le Voyageur Exigeant</p>
+      <p class="pprof">Couple · 35–55 ans · Europe / Amérique du Nord</p>
+      <p class="pdesc">Architecte, directeur créatif ou professionnel libéral. Voyage trois à quatre fois par an — jamais dans les mêmes lieux, jamais dans les chaînes. Ce qu'il cherche ne figure pas sur les plateformes de réservation standard : une expérience qui ressemble à quelque chose de vrai. Sensible à l'image, il reste discret sur ses propres publications. <strong>Budget nuit : 300–600€.</strong> Son désir profond : vivre Marrakech comme un habitant de caractère, pas comme un touriste bien informé.</p>
+    </div>
+    <div class="pers r d2">
+      <p class="ptag">Persona secondaire</p>
+      <p class="pname">Le Solitaire Ressourcé</p>
+      <p class="pprof">Solo · 40 ans · Conseil stratégique ou Tech</p>
+      <p class="pdesc">Il voyage seul par choix — non par défaut. Son séjour est un acte délibéré de déconnexion partielle : le calme du patio en fin de matinée, une recommandation de table qu'il n'aurait pas trouvée seul, un café servi avant même qu'il l'ait demandé. <strong>Il n'a pas besoin d'être impressionné — il a besoin d'être compris.</strong></p>
+    </div>
+  </div>
+</section>
+
+
+<!-- 04 — USP DARK -->
+<section class="dks" id="usp">
+  <div class="sh"><span class="sn">04</span><h2 class="st"><em>Différence</em> fondamentale</h2><span class="stag">USP</span></div>
+  <p class="pl r">Dar Nour est le seul riad de Marrakech où chaque suite a été conçue dans le dialogue exclusif entre un artisan de la médina et un designer contemporain. L'artisanat n'y est pas décoratif — il est structural.</p>
+  <br><br>
+  <p class="p r d2">Là où ses concurrents offrent la perfection technique, la réputation historique ou la popularité visuelle, Dar Nour offre ce qu'aucun d'eux ne peut reproduire : <strong>une rencontre irremplaçable entre savoir-faire séculaire et regard contemporain, à l'échelle d'une maison.</strong></p>
+  <div class="orn r d3" style="margin:56px 0 40px"><div class="ol" style="background:rgba(160,104,58,.25)"></div><div class="od"></div><div class="ol" style="background:rgba(160,104,58,.25)"></div></div>
+  <div class="bg3 r d3" style="background:rgba(160,104,58,.12)">
+    <div class="bc" style="background:#160E06"><p class="bcn" style="color:rgba(232,220,200,.85)">La Mamounia</p><p class="bcl" style="color:#5A4A3A">Icône historique irremplaçable sur le plan symbolique — mais son échelle l'éloigne de l'intime. Leur réputation, notre âme.</p></div>
+    <div class="bc" style="background:#160E06"><p class="bcn" style="color:rgba(232,220,200,.85)">Royal Mansour</p><p class="bcl" style="color:#5A4A3A">L'excellence technique portée à son comble — mais au détriment de la chaleur. Un resort qui joue au riad : la forme sans la substance.</p></div>
+    <div class="bc" style="background:#160E06"><p class="bcn" style="color:rgba(232,220,200,.85)">Riad Yasmine</p><p class="bcl" style="color:#5A4A3A">La popularité comme piège : à force de plaire à tous, on finit par ne plus ressembler à rien. L'avertissement que Dar Nour garde en permanence.</p></div>
+  </div>
+</section>
+
+
+<!-- ════ PARTIE II — PERSONNALITÉ ════ -->
+<div class="chap" id="perso">
+  <div class="chl">
+    <p class="chn r">Partie II</p>
+    <h2 class="cht r d1">La<br><em>Personnalité</em></h2>
+    <p class="chd r d2">Comment Dar Nour se positionne, parle — et ce qu'il refuse catégoriquement d'être.</p>
+  </div>
+  <div class="chr" style="justify-content:center">
+    <div class="pq r"><p>Il porte un jellaba taillé sur mesure et des Stan Smith. Il ne cherche pas à impressionner — il est.</p><cite>Archétype de marque — Dar Nour</cite></div>
+  </div>
+</div>
+
+
+<!-- 05 — ARCHÉTYPE -->
+<section>
+  <div class="sh"><span class="sn">05</span><h2 class="st">Archétype <em>de marque</em></h2><span class="stag">Personnalité</span></div>
+  <div class="g2">
+    <div class="r">
+      <p class="pl">Un homme de cinquante ans, né à Marrakech, formé à l'architecture à Paris — et revenu. Par choix.</p>
+      <br>
+      <p class="p">Il connaît le meilleur marchand d'épices de la médina autant que la meilleure table nature à Paris. Il parle peu, mais chaque mot compte. Sa façon de recevoir n'est pas un service — c'est une philosophie. <strong>C'est cette tension — ancrage profond, ouverture totale — qui définit Dar Nour.</strong></p>
+    </div>
+    <div class="r d2">
+      <table class="it">
+        <tr><td>Caractère</td><td>Discret, précis, profond. L'élégance sans effort.</td></tr>
+        <tr><td>Allure</td><td>Tradition et contemporain — jamais en opposition.</td></tr>
+        <tr><td>Passions</td><td>Architecture vernaculaire, gastronomie locale, artisanat, photographie documentaire.</td></tr>
+        <tr><td>Ce qu'il n'est pas</td><td>Voyant, pittoresque, orientaliste, formaté pour plaire.</td></tr>
+        <tr><td>Sa phrase</td><td><em>« Ce n'est pas un hôtel qui ressemble à un riad. C'est un riad. »</em></td></tr>
+      </table>
+    </div>
+  </div>
+  <div style="margin-top:72px">
+    <p style="font-family:var(--fm);font-size:8px;letter-spacing:.32em;text-transform:uppercase;color:var(--cs);margin-bottom:4px">Axes de positionnement</p>
+    <div class="axes">
+      <div class="axis r"><div class="axl">Classique</div><div class="axt" style="--p:75%"><div class="axd" style="--p:75%"></div></div><div class="axr">Avant-gardiste</div></div>
+      <div class="axis r d1"><div class="axl">Sérieux</div><div class="axt" style="--p:35%"><div class="axd" style="--p:35%"></div></div><div class="axr">Ludique</div></div>
+      <div class="axis r d2"><div class="axl">Accessible</div><div class="axt" style="--p:100%"><div class="axd" style="--p:100%"></div></div><div class="axr">Exclusif</div></div>
+      <div class="axis r d3"><div class="axl">Minimaliste</div><div class="axt" style="--p:35%"><div class="axd" style="--p:35%"></div></div><div class="axr">Exubérant</div></div>
+      <div class="axis r d4"><div class="axl">Intime</div><div class="axt" style="--p:8%"><div class="axd" style="--p:8%"></div></div><div class="axr">Institutionnel</div></div>
+      <div class="axis r d5"><div class="axl">Local / Artisanal</div><div class="axt" style="--p:32%"><div class="axd" style="--p:32%"></div></div><div class="axr">Global / Industriel</div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 06 — RÉFÉRENCES -->
+<section>
+  <div class="sh"><span class="sn">06</span><h2 class="st">Marques <em>de référence</em></h2><span class="stag">Inspiration</span></div>
+  <div class="bg3 r">
+    <div class="bc"><p class="bcn">Aesop</p><p class="bcl">La cohérence totale entre espace, produit et discours. Chaque point de contact dit la même chose — sans jamais le répéter. Dar Nour aspire à cette unité organique.</p></div>
+    <div class="bc"><p class="bcn">Ace Hotel</p><p class="bcl">L'art de transformer un lieu en point de convergence culturel. Dar Nour retient de lui sa capacité à générer une communauté autour d'une adresse unique.</p></div>
+    <div class="bc"><p class="bcn">Le Labo</p><p class="bcl">La rareté comme positionnement, l'obsession du détail comme seule promesse. On ne proclame pas la qualité — on la fabrique, jusqu'à ce que l'hôte la ressente sans qu'on ait eu besoin de la lui dire.</p></div>
+  </div>
+  <div class="note r" style="margin-top:40px"><p><strong>Principe fondamental :</strong> Ces trois marques ne parlent jamais de luxe — elles le manifestent. Dar Nour adopte la même posture : la qualité se vit, elle ne s'annonce pas. Bannir le mot « luxe » des supports de communication, en particulier en anglais.</p></div>
+</section>
+
+
+<!-- ════ PARTIE III — VOIX ════ -->
+<div class="chap" id="voix">
+  <div class="chl"><p class="chn r">Partie III</p><h2 class="cht r d1">Voix<br><em>& Ton</em></h2><p class="chd r d2">Le vocabulaire de Dar Nour — ce qu'il dit, comment il le dit, et ce qu'il ne dira jamais.</p></div>
+  <div class="chr">
+    <table class="it r">
+      <tr><td>Registre</td><td>Inspirant, poétique, raffiné — sans jamais être précieux.</td></tr>
+      <tr><td>Rythme</td><td>Phrases courtes. Pauses délibérées. Densité sur chaque mot.</td></tr>
+      <tr><td>Point de vue</td><td>3e personne pour la description, 2e personne directe pour le dialogue avec l'hôte.</td></tr>
+      <tr><td>Langues</td><td>Français — langue principale. Anglais — avec adaptations lexicales spécifiques.</td></tr>
+    </table>
+  </div>
+</div>
+
+
+<!-- 07 — VOCABULAIRE -->
+<section>
+  <div class="sh"><span class="sn">07</span><h2 class="st"><em>Vocabulaire</em> de marque</h2><span class="stag">Lexique</span></div>
+  <div class="words">
+    <div><p class="wlbl pos">Mots à incarner</p><div class="wi pos r">Silence</div><div class="wi pos r d1">Authenticité</div><div class="wi pos r d2">Lumière</div></div>
+    <div><p class="wlbl neg">Mots à bannir</p><div class="wi neg r">Exotique</div><div class="wi neg r d1">Typique</div><div class="wi neg r d2">Luxueux</div></div>
+  </div>
+  <div class="orn r" style="margin:60px 0 44px"><div class="ol"></div><div class="od"></div><div class="ol"></div></div>
+  <p style="font-family:var(--fm);font-size:8px;letter-spacing:.3em;text-transform:uppercase;color:var(--cs);margin-bottom:28px">Exemples comparatifs</p>
+  <div class="vg">
+    <div class="vex ok r"><p class="vxl">✓ Dar Nour s'exprime ainsi</p><p>Le patio de Dar Nour ne se décrit pas. Il se traverse lentement, en fin de matinée, quand la lumière entre par la cour et que rien d'autre n'existe.</p></div>
+    <div class="vex no r d2"><p class="vxl">✗ Jamais comme ça</p><p>Découvrez le luxe exotique de notre riad typiquement marocain au cœur de la médina de Marrakech.</p></div>
+    <div class="vex ok r d1"><p class="vxl">✓ Dar Nour s'exprime ainsi</p><p>Six suites. Chacune nommée, chacune différente. Conçue dans le dialogue entre un artisan de la médina et un designer contemporain.</p></div>
+    <div class="vex no r d3"><p class="vxl">✗ Jamais comme ça</p><p>Vivez une expérience inoubliable dans notre somptueux riad, joyau de l'hospitalité marocaine.</p></div>
+  </div>
+  <div class="note r" style="margin-top:40px"><p><strong>Marchés anglophones :</strong> Remplacer systématiquement « luxury » par <em>refined, considered, rare, unhurried, singular</em>. Ces adjectifs évoquent sans revendiquer — posture exacte de Dar Nour.</p></div>
+</section>
+
+
+<!-- ════ PARTIE IV — IDENTITÉ VISUELLE ════ -->
+<div class="chap" id="pal">
+  <div class="chl"><p class="chn r">Partie IV</p><h2 class="cht r d1">Identité<br><em>Visuelle</em></h2><p class="chd r d2">Palette, logo, typographie, iconographie — le système graphique complet de Dar Nour.</p></div>
+  <div class="chr" style="align-items:center;justify-content:center">
+    <svg width="260" height="260" viewBox="0 0 260 260" fill="none" class="r" style="opacity:.55"><defs><pattern id="z" x="0" y="0" width="52" height="52" patternUnits="userSpaceOnUse"><rect width="52" height="52" fill="none" stroke="#C8A97A" stroke-width=".35"/><polygon points="26,3 49,26 26,49 3,26" fill="none" stroke="#C8A97A" stroke-width=".35"/><polygon points="26,10 42,26 26,42 10,26" fill="none" stroke="#A0683A" stroke-width=".3"/><circle cx="26" cy="26" r="4" fill="none" stroke="#C8A97A" stroke-width=".35"/></pattern></defs><rect width="260" height="260" fill="url(#z)"/><rect width="260" height="260" fill="none" stroke="#C8A97A" stroke-width=".7"/></svg>
+  </div>
+</div>
+
+
+<!-- 08 — PALETTE -->
+<section>
+  <div class="sh"><span class="sn">08</span><h2 class="st">Palette <em>chromatique</em></h2><span class="stag">Couleurs</span></div>
+  <p class="p r" style="max-width:680px;margin-bottom:8px">Un sable profond, du cuivre bruni, du blanc de chaux — pas de noir pur, mais un brun très foncé, proche de la nuit de la médina. La palette évoque les murs de l'Mouassine : le métal des portes anciennes, la lumière filtrée, l'enduit de tadelakt séché au soleil. Les deux accents — vert sauge et bleu de Fès — interviennent en ponctuation, jamais en concurrence.</p>
+  <div class="pswatches r">
+    <div class="sw"><div class="swc" style="background:#C8A97A"></div><div class="swi"><div class="swn">Sable doré</div><div class="swh">#C8A97A</div><div class="swr">Couleur primaire</div></div></div>
+    <div class="sw"><div class="swc" style="background:#A0683A"></div><div class="swi"><div class="swn">Cuivre bruni</div><div class="swh">#A0683A</div><div class="swr">Accent principal</div></div></div>
+    <div class="sw"><div class="swc" style="background:#2A1F14"></div><div class="swi"><div class="swn">Brun profond</div><div class="swh">#2A1F14</div><div class="swr">Texte & fonds sombres</div></div></div>
+    <div class="sw"><div class="swc" style="background:#F7F3EE;border-bottom:1px solid var(--brl)"></div><div class="swi"><div class="swn">Blanc de chaux</div><div class="swh">#F7F3EE</div><div class="swr">Fond principal</div></div></div>
+    <div class="sw"><div class="swc" style="background:#6B7B6A"></div><div class="swi"><div class="swn">Vert sauge</div><div class="swh">#6B7B6A</div><div class="swr">Accent végétal</div></div></div>
+    <div class="sw"><div class="swc" style="background:#3B5B7A"></div><div class="swi"><div class="swn">Bleu de Fès</div><div class="swh">#3B5B7A</div><div class="swr">Accent ponctuel</div></div></div>
+  </div>
+
+  <!-- 60/30/10 -->
+  <div style="margin-top:64px" class="r">
+    <p class="prl">Règle de proportion — 60 / 30 / 10</p>
+    <div class="prbar">
+      <div class="prseg" style="width:60%;background:#F7F3EE;color:#9A8070;border-right:1px solid var(--br)">60 % — Fond</div>
+      <div class="prseg" style="width:30%;background:#C8A97A;color:rgba(40,25,10,.7);border-right:1px solid var(--br)">30 % — Sable</div>
+      <div class="prseg" style="width:10%;background:#A0683A;color:rgba(255,245,235,.8)">10 %</div>
+    </div>
+    <div class="prleg">
+      <div class="prli"><div class="prld" style="background:#F7F3EE;border:1px solid var(--br)"></div><span class="prlt">Blanc de chaux — fonds & zones de respiration (60%)</span></div>
+      <div class="prli"><div class="prld" style="background:#C8A97A"></div><span class="prlt">Sable doré — éléments secondaires, trames (30%)</span></div>
+      <div class="prli"><div class="prld" style="background:#A0683A"></div><span class="prlt">Cuivre bruni — accents, CTAs, titres forts (10%)</span></div>
+    </div>
+  </div>
+
+  <!-- Combos -->
+  <div style="margin-top:56px">
+    <p class="prl r">Combinaisons de couleurs — autorisées & interdites</p>
+    <div class="combos r">
+      <div class="combo"><div class="combop" style="background:#F7F3EE"><span style="color:#2A1F14">Dar Nour</span></div><div class="combom"><div class="combn">Texte brun sur fond craie</div><div class="combos2 ok">✓ Autorisée</div></div></div>
+      <div class="combo"><div class="combop" style="background:#2A1F14"><span style="color:#C8A97A;font-style:italic">Dar Nour</span></div><div class="combom"><div class="combn">Sable sur fond sombre</div><div class="combos2 ok">✓ Autorisée</div></div></div>
+      <div class="combo"><div class="combop" style="background:#A0683A"><span style="color:#F7F3EE">Dar Nour</span></div><div class="combom"><div class="combn">Craie sur cuivre — parcimonie</div><div class="combos2 ok">✓ Autorisée (accent)</div></div></div>
+      <div class="combo"><div class="combop" style="background:#C8A97A"><span style="color:#F7F3EE">Dar Nour</span></div><div class="combom"><div class="combn">Blanc sur sable</div><div class="combos2 no">✗ Contraste insuffisant</div></div></div>
+      <div class="combo"><div class="combop" style="background:#6B7B6A"><span style="color:#3B5B7A">Dar Nour</span></div><div class="combom"><div class="combn">Bleu de Fès + Vert Sauge</div><div class="combos2 no">✗ Interdite — concurrence</div></div></div>
+      <div class="combo"><div class="combop" style="background:#F7F3EE"><span style="color:#C8A97A;font-weight:600">DAR NOUR</span></div><div class="combom"><div class="combn">Sable sur craie en texte</div><div class="combos2 no">✗ Lisibilité insuffisante</div></div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 09 — LOGO -->
+<section id="logo">
+  <div class="sh"><span class="sn">09</span><h2 class="st"><em>Logotype</em> & Variations</h2><span class="stag">Identité graphique</span></div>
+  <p class="p r" style="max-width:640px;margin-bottom:48px">Le logotype de Dar Nour est typographique — construit en Cormorant Garamond Italic, poids 300. Sa force réside dans la sérénité de la police et le contraste entre la délicatesse du tracé et le poids du nom. Aucun symbole ne vient le compléter : le nom se suffit à lui-même.</p>
+
+  <div class="lgrid r">
+    <div class="lv" style="background:var(--bg)">
+      <p class="lvl">Version principale — fond clair</p>
+      <div class="ldisp">
+        <svg viewBox="0 0 340 100" fill="none" style="width:100%;max-width:300px">
+          <text x="170" y="72" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="68" font-weight="300" font-style="italic" fill="#2A1F14">Dar Nour</text>
+          <text x="170" y="92" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="#A0683A" letter-spacing="6">RIAD · MARRAKECH</text>
+        </svg>
+      </div>
+      <p class="lvd">Usage principal — supports print, papeterie, site web sur fond clair.</p>
+    </div>
+    <div class="lv dk">
+      <p class="lvl li">Version inversée — fond sombre</p>
+      <div class="ldisp">
+        <svg viewBox="0 0 340 100" fill="none" style="width:100%;max-width:300px">
+          <text x="170" y="72" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="68" font-weight="300" font-style="italic" fill="#C8A97A">Dar Nour</text>
+          <text x="170" y="92" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="rgba(160,104,58,.7)" letter-spacing="6">RIAD · MARRAKECH</text>
+        </svg>
+      </div>
+      <p class="lvd">Signalétique nocturne, packaging premium, fonds photographiques sombres.</p>
+    </div>
+    <div class="lv" style="background:var(--bgw)">
+      <p class="lvl">Version monochrome — noir</p>
+      <div class="ldisp">
+        <svg viewBox="0 0 340 100" fill="none" style="width:100%;max-width:300px">
+          <text x="170" y="72" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="68" font-weight="300" font-style="italic" fill="#1A1208">Dar Nour</text>
+          <text x="170" y="92" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="#3A2A1A" letter-spacing="6">RIAD · MARRAKECH</text>
+        </svg>
+      </div>
+      <p class="lvd">Tampons, gravures, reproduction monochrome stricte (1 couleur).</p>
+    </div>
+    <div class="lv dk">
+      <p class="lvl li">Icône réduite — usage compact</p>
+      <div class="ldisp">
+        <svg viewBox="0 0 100 100" fill="none" style="width:100%;max-width:90px">
+          <circle cx="50" cy="50" r="46" stroke="#A0683A" stroke-width=".7" fill="none"/>
+          <text x="50" y="68" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="62" font-weight="300" font-style="italic" fill="#C8A97A">D</text>
+        </svg>
+      </div>
+      <p class="lvd" style="color:#4A3A2A">Favicon, avatar, tampon, clé de chambre. Min. : 24px web / 8mm print.</p>
+    </div>
+  </div>
+
+  <!-- Zone de protection -->
+  <div style="margin-top:64px" class="r">
+    <p class="prl">Zone de protection</p>
+    <p class="p" style="margin-bottom:24px;max-width:560px">L'espace minimum autour du logotype est égal à la hauteur de la lettre capitale « D ». Aucun élément graphique, texte ou bord de support ne doit empiéter sur cette zone.</p>
+    <div class="lpdemo"><div class="lpinner"><svg viewBox="0 0 320 72" fill="none" style="width:100%;max-width:260px"><text x="160" y="56" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="52" font-weight="300" font-style="italic" fill="#2A1F14">Dar Nour</text></svg></div></div>
+  </div>
+
+  <!-- Rules -->
+  <div class="lrules r" style="margin-top:48px">
+    <div class="lrb"><p class="lrh ok">✓ Usages autorisés</p><p class="lrl">Version principale sur fond clair — Version inversée sur fond sombre — Monochrome noir sur fond clair — Monochrome blanc sur fond sombre — Icône réduite seule en usage compact</p></div>
+    <div class="lrb"><p class="lrh no">✗ Usages interdits</p><p class="lrl">Déformation ou distorsion — Rotation — Couleurs hors système (gradient, dégradé) — Ombres portées ou effets — Logo sur fond photographique sans traitement préalable — Modification de la police</p></div>
+  </div>
+</section>
+
+
+<!-- 10 — TYPOGRAPHIE -->
+<section>
+  <div class="sh"><span class="sn">10</span><h2 class="st"><em>Typographie</em></h2><span class="stag">Polices</span></div>
+  <div class="tb r">
+    <p class="ts">Dar <em>Nour</em></p>
+    <div class="tmeta"><span class="tn">Cormorant Garamond</span><span class="td">Light 300 · Regular 400 · Italic — Google Fonts, libre</span><span class="tr">Display & Corps</span></div>
+  </div>
+  <div class="tb r">
+    <p style="font-family:var(--fn);font-size:clamp(28px,5vw,58px);font-weight:200;letter-spacing:.1em;color:var(--tx);line-height:1;margin-bottom:20px">MÉDINA · LUMIÈRE<br>MARRAKECH · RIAD</p>
+    <div class="tmeta"><span class="tn">Jost</span><span class="td">ExtraLight 200 · Light 300 — Majuscules uniquement</span><span class="tr">Labels & Navigation</span></div>
+  </div>
+  <div class="tb r">
+    <p style="font-family:var(--fm);font-size:13px;letter-spacing:.28em;color:var(--cs);text-transform:uppercase;line-height:2.2;margin-bottom:20px">SUITE 01 — L'ATELIER DU ZELLIGEUR<br><span style="color:var(--txd)">MARRAKECH · MÉDINA · MOUASSINE · 2021</span><br><span style="color:var(--txd)">#C8A97A · #A0683A · #2A1F14</span></p>
+    <div class="tmeta"><span class="tn">DM Mono</span><span class="td">Light 300 · Regular 400 — Métadonnées, légendes, codes</span><span class="tr">Mono & Références</span></div>
+  </div>
+  <div class="orn r"><div class="ol"></div><div class="od"></div><div class="ol"></div></div>
+  <div class="g3 r">
+    <div>
+      <p style="font-family:var(--fm);font-size:8px;letter-spacing:.3em;text-transform:uppercase;color:var(--cs);margin-bottom:14px">Hiérarchie</p>
+      <p class="p">H1 — Cormorant, 300, 80–120px<br>H2 — Cormorant, 300, 44–60px<br>H3 — Cormorant Italic, 28–36px<br>Corps — Cormorant, 16–18px, 1.85<br>Labels — Jost 200, 9–11px, 0.35em<br>Codes — DM Mono 300, 8–11px</p>
+    </div>
+    <div>
+      <p style="font-family:var(--fm);font-size:8px;letter-spacing:.3em;text-transform:uppercase;color:var(--cs);margin-bottom:14px">Règles d'usage</p>
+      <p class="p">Jamais de gras en display. L'italique remplace le gras pour l'emphase. Le tracking est réservé aux labels — jamais sur les titres. Interligne corps : minimum 1.85. Aucune justification.</p>
+    </div>
+    <div>
+      <p style="font-family:var(--fm);font-size:8px;letter-spacing:.3em;text-transform:uppercase;color:var(--cs);margin-bottom:14px">Interdits</p>
+      <p class="p">Polices géométriques sans-serif en display — Condensed/Extended — Ornements kitsch — Arabic display decorative — Arial, Helvetica, System fonts</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- 11 — ICÔNES -->
+<section>
+  <div class="sh"><span class="sn">11</span><h2 class="st">Iconographie <em>& Éléments graphiques</em></h2><span class="stag">Icônes</span></div>
+  <p class="p r" style="max-width:640px;margin-bottom:48px"><strong>Style : outline fin, 1.2px, linecap et linejoin arrondis.</strong> Les icônes ne sont jamais remplies. Elles évoquent sans illustrer — un trait épuré, une forme reconnaissable au premier regard. Couleur principale : cuivre bruni (#A0683A). Sur fond sombre : sable doré (#C8A97A).</p>
+  <div class="igrid r">
+    <div class="ic"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="5"/><line x1="12" y1="12" x2="20" y2="20"/><line x1="17" y1="17" x2="19" y2="15"/><line x1="19" y1="19" x2="21" y2="17"/></svg><span class="icl">Clé</span></div>
+    <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10Q4 4 12 4Q20 4 20 10V20"/><line x1="4" y1="20" x2="20" y2="20"/></svg><span class="icl">Arche</span></div>
+    <div class="ic"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1.5 8H7.5z"/><path d="M18 10c2 0 3 1 3 2s-1 2-3 2"/><line x1="9" y1="16" x2="9" y2="19"/><line x1="15" y1="16" x2="15" y2="19"/><line x1="7" y1="19" x2="17" y2="19"/></svg><span class="icl">Thé</span></div>
+    <div class="ic"><svg viewBox="0 0 24 24"><polygon points="12,2 14.5,9 22,9 16,13.5 18.5,20.5 12,16 5.5,20.5 8,13.5 2,9 9.5,9"/></svg><span class="icl">Étoile</span></div>
+    <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><rect x="8" y="8" width="8" height="8" rx="8"/><line x1="12" y1="3" x2="12" y2="8"/><line x1="12" y1="16" x2="12" y2="21"/><line x1="3" y1="12" x2="8" y2="12"/><line x1="16" y1="12" x2="21" y2="12"/></svg><span class="icl">Patio</span></div>
+    <div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span class="icl">Lune</span></div>
+    <div class="ic"><svg viewBox="0 0 24 24"><polygon points="12,2 22,7 22,17 12,22 2,17 2,7"/><polygon points="12,6 18,9.5 18,15 12,18 6,15 6,9.5"/><circle cx="12" cy="12" r="2"/></svg><span class="icl">Motif</span></div>
+    <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.5" y1="4.5" x2="6.5" y2="6.5"/><line x1="17.5" y1="17.5" x2="19.5" y2="19.5"/><line x1="19.5" y1="4.5" x2="17.5" y2="6.5"/><line x1="4.5" y1="19.5" x2="6.5" y2="17.5"/></svg><span class="icl">Lumière</span></div>
+  </div>
+  <div class="g3 r" style="margin-top:40px">
+    <div>
+      <p style="font-family:var(--fm);font-size:8px;letter-spacing:.3em;text-transform:uppercase;color:var(--cs);margin-bottom:14px">Spécifications</p>
+      <p class="p">Stroke : 1.2px — Linecap : round — Linejoin : round — Viewbox : 24×24 — Taille affichage : 20–32px</p>
+    </div>
+    <div>
+      <p style="font-family:var(--fm);font-size:8px;letter-spacing:.3em;text-transform:uppercase;color:var(--cs);margin-bottom:14px">Couleurs autorisées</p>
+      <p class="p">Cuivre bruni #A0683A — fond clair<br>Sable doré #C8A97A — fond sombre<br>Pierre #7A6652 — usage discret</p>
+    </div>
+    <div>
+      <p style="font-family:var(--fm);font-size:8px;letter-spacing:.3em;text-transform:uppercase;color:var(--cs);margin-bottom:14px">Interdits</p>
+      <p class="p">Icônes filled — Stroke &gt; 2px — Coins anguleux (square) — Couleurs hors système — Drop shadow</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════ PARTIE V — PHOTO ════ -->
+<div class="chap" id="photo">
+  <div class="chl"><p class="chn r">Partie V</p><h2 class="cht r d1">Direction<br><em>Photographique</em></h2><p class="chd r d2">Comment Dar Nour se montre — et ce qu'il refuse absolument de montrer.</p></div>
+  <div class="chr"><div class="pq r"><p>La photographie de Dar Nour n'est pas illustrative. Elle est documentaire et sensible — elle témoigne d'une présence, elle ne la fabrique pas.</p><cite>Direction artistique photographique — Dar Nour</cite></div></div>
+</div>
+
+
+<!-- 12 — MOODBOARD -->
+<section>
+  <div class="sh"><span class="sn">12</span><h2 class="st">Moodboard <em>& Direction visuelle</em></h2><span class="stag">Photographie</span></div>
+  <p class="p r" style="margin-bottom:48px;max-width:680px">La direction photographique s'inspire du travail de <strong>Studio KO</strong> (Villa KO, Marrakech), de l'esthétique éditoriale de <strong>Kinfolk Magazine</strong> et de la sobriété documentaire des photographes d'architecture. La lumière naturelle est la seule source légitime. Aucune retouche colorimétrique agressive — le grain photographique est préservé.</p>
+
+  <div class="mb r">
+    <div class="mc"><div class="mbg" style="background:linear-gradient(135deg,#D4B896,#C8A97A 40%,#B8956A)"></div><div class="mo"><p class="mbt">Lumière rasante sur tadelakt</p><p class="mbk">Texture · Tangence · Matière</p></div></div>
+    <div class="mc"><div class="mbg" style="background:linear-gradient(180deg,#E8DDD0,#B0967A 50%,#7A6252)"></div><div class="mo"><p class="mbt">Patio en fin de matinée</p><p class="mbk">Vertical · Silence · Contre-plongée</p></div></div>
+    <div class="mc"><div class="mbg" style="background:linear-gradient(160deg,#5A4530,#2A1F14)"></div><div class="mo"><p class="mbt">Détail de zellige — plan serré</p><p class="mbk">Macro · Géométrie · Profondeur</p></div></div>
+    <div class="mc"><div class="mbg" style="background:linear-gradient(200deg,#7A8A7A,#5A6A5A 50%,#3A4A3A)"></div><div class="mo"><p class="mbt">Jardin intérieur, végétation discrète</p><p class="mbk">Sauge · Organique · Calme</p></div></div>
+    <div class="mc"><div class="mbg" style="background:linear-gradient(180deg,#F0E8DC,#D4C0A0 30%,#B89870 70%,#8A6840)"></div><div class="mo"><p class="mbt">Arche de stuc — silhouette en périphérie</p><p class="mbk">Proportion · Présence · Architecture</p></div></div>
+    <div class="mc"><div class="mbg" style="background:linear-gradient(120deg,#3B5B7A,#2A3F5A 50%,#1A2A3A)"></div><div class="mo"><p class="mbt">Faïence — Bleu de Fès</p><p class="mbk">Ponctuel · Accentuation · Profondeur</p></div></div>
+    <div class="mc"><div class="mbg" style="background:linear-gradient(90deg,#E8D8C0,#D4C0A0 50%,#C0A880)"></div><div class="mo"><p class="mbt">Table du petit déjeuner, lumière oblique</p><p class="mbk">Quotidien · Intimité · Rituel</p></div></div>
+    <div class="mc"><div class="mbg" style="background:linear-gradient(150deg,#4A3A28,#2A1F14)"></div><div class="mo"><p class="mbt">Boiserie sculptée — ombre portée</p><p class="mbk">Artisanat · Ombre · Précision</p></div></div>
+    <div class="mc"><div class="mbg" style="background:linear-gradient(135deg,#D0C4B0,#A89880 50%,#80705A)"></div><div class="mo"><p class="mbt">Suite — vue depuis le seuil</p><p class="mbk">Cadre dans le cadre · Invitation · Sobriété</p></div></div>
+  </div>
+
+  <p class="p r" style="font-family:var(--fm);font-size:8px;letter-spacing:.25em;text-transform:uppercase;color:var(--txd);margin-top:12px;font-style:normal">Survolez chaque image pour voir les intentions de prise de vue</p>
+
+  <div class="phr r" style="margin-top:48px">
+    <div class="phb"><p class="phh ok">✓ À rechercher</p><p class="phl">Lumière naturelle rasante ou filtrée — Plans rapprochés sur le détail artisanal — Composition asymétrique avec espace négatif — Présence humaine rare, de dos ou en périphérie — Grain photographique fin — Teintes chaudes non saturées — Cadre dans le cadre (arche, moucharabieh) — Sujet unique dominant par image</p></div>
+    <div class="phb"><p class="phh no">✗ À bannir absolument</p><p class="phl">Sourires dirigés à la caméra — Flash ou lumière artificielle visible — Saturation excessive (warm preset Instagram agressif) — Vue aérienne par drone — Mise en scène touristique (épices en éventail, tajine posé pour l'image) — Esthétique "Mille et une Nuits" — Typographies arabes en overlay sur photo</p></div>
+  </div>
+  <div class="note r" style="margin-top:40px"><p><strong>Références photographiques :</strong> Studio KO — Iwan Baan — Kinfolk Magazine — Pieter Estersohn — Comptes Instagram : @nomadmarrakech · @studiokoarchitectes. Prochaine session prévue en avril 2025 avec le photographe attitré.</p></div>
+</section>
+
+
+<!-- ════ PARTIE VI — APPLICATIONS ════ -->
+<div class="chap" id="app">
+  <div class="chl"><p class="chn r">Partie VI</p><h2 class="cht r d1"><em>Applications</em><br>& Supports</h2><p class="chd r d2">Où vit la marque — et comment chaque prestataire doit lire ce document.</p></div>
+  <div class="chr">
+    <table class="it r">
+      <tr><td>Site web</td><td>Vitrine principale — éditorial, épuré, bilingue FR/EN</td></tr>
+      <tr><td>Instagram</td><td>Canal visuel principal — séquences de détails, lumière naturelle</td></tr>
+      <tr><td>Pinterest</td><td>Tableau inspirationnel — architecture, artisanat contemporain</td></tr>
+      <tr><td>Newsletter</td><td>Tonalité exclusivement éditoriale — maximum 1 envoi mensuel</td></tr>
+      <tr><td>Print / Papeterie</td><td>Cartes de bienvenue, menus — Cormorant, sable ou cuivre</td></tr>
+      <tr><td>Signalétique</td><td>Lettrines gravées ou cuivre sur fond neutre — jamais plastifié</td></tr>
+    </table>
+  </div>
+</div>
+
+
+<!-- 13 — DESTINATAIRES -->
+<section>
+  <div class="sh"><span class="sn">13</span><h2 class="st">Destinataires <em>du document</em></h2><span class="stag">Mode d'emploi</span></div>
+  <p class="p r" style="margin-bottom:48px;max-width:640px;font-style:italic;color:var(--txd);">« Qu'ils comprennent Dar Nour sans qu'on ait besoin de tout réexpliquer à chaque fois. »</p>
+  <div class="g3 r">
+    <div style="padding:36px 32px;border:1px solid var(--br)">
+      <p style="font-family:var(--fm);font-size:8px;letter-spacing:.32em;text-transform:uppercase;color:var(--cs);margin-bottom:16px">Photographe</p>
+      <p class="p">Session avril 2025. Direction artistique complète en section 12. Priorité : détails artisanaux, lumière naturelle, espaces vides. Livraison RAW + exports Web (sRGB) et Print (Adobe RGB, 300 dpi).</p>
+    </div>
+    <div style="padding:36px 32px;border:1px solid var(--br)">
+      <p style="font-family:var(--fm);font-size:8px;letter-spacing:.32em;text-transform:uppercase;color:var(--cs);margin-bottom:16px">Agence Relations Presse</p>
+      <p class="p">Voix & Ton : section 07. Interdits : exotique, typique, luxueux, Mille et une nuits. Anglais : refined, considered, singular, rare, unhurried. Ton éditorial — jamais promotionnel.</p>
+    </div>
+    <div style="padding:36px 32px;border:1px solid var(--br)">
+      <p style="font-family:var(--fm);font-size:8px;letter-spacing:.32em;text-transform:uppercase;color:var(--cs);margin-bottom:16px">Webdesigner</p>
+      <p class="p">Palette : section 08. Typographie : section 10. Logo & variations : section 09. Icônes SVG : section 11. Combinaisons autorisées obligatoires. Typo fluid (clamp). Mobile-first.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- BACK COVER -->
+<div class="back">
+  <p class="bkl">Dar Nour</p>
+  <p class="bkloc">Riad · Médina de Marrakech · Mouassine</p>
+  <div class="bkr"></div>
+  <p class="bkt">Où la médina murmure.</p>
+  <p class="bkc">Brand Book v1.0 · 2025 · Conception loooading agence · Document confidentiel</p>
+</div>
+
+<script>
+window.addEventListener('scroll',()=>{
+  const s=document.documentElement;
+  document.getElementById('prog').style.width=(s.scrollTop/(s.scrollHeight-s.clientHeight)*100)+'%';
+});
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('v')})},{threshold:.07,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.r').forEach(el=>obs.observe(el));
+document.querySelector('.nb').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+</script>
+</body>
+</html>
